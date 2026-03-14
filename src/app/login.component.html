@@ -1,0 +1,29 @@
+<div class="main-container">
+  <div class="glass-card">
+    <div class="logo-wrap">
+      <div class="apple-like-logo">
+        <span class="leaf"></span>
+      </div>
+      <h2>Secure Login</h2>
+      <p class="subtitle">Sign in with your Apple-style account</p>
+    </div>
+
+    <div class="input-group">
+      <input type="text" required [(ngModel)]="username" />
+      <label>Apple ID</label>
+    </div>
+
+    <div class="input-group">
+      <input type="password" required [(ngModel)]="password" (keydown.enter)="login()" />
+      <label>Password</label>
+    </div>
+
+    <button (click)="login()">Sign In</button>
+
+    <p *ngIf="error" class="error">Incorrect password</p>
+  </div>
+</div>
+
+<audio #wrongSound preload="auto">
+  <source src="assets/fahhh.mp3" type="audio/mpeg" />
+</audio>
